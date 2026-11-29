@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "inference_engineering_st_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi</title>
+<meta name="description" content="Inference engineering oʻquv guruhi 3-hafta maqolalari mundarijasi. Maqola 1: FlashAttention (Dao va boshq. 2022).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi">
+<meta property="og:description" content="1-maqola: FlashAttention — omborga kamroq qatnasang, tezroq boʻlasan">
+<meta property="og:image" content="https://adminmrobo.github.io/inference_engineering_study_week_03_article_01/assets/img/og_03.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/inference_engineering_study_week_03_article_01/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;--stain:#d672d6;--gfp:#5ee39c;--eye:#f0604d;--amber:#f1b646;--info:#82b8ff;--c-doc:#b07cff;--c-asst:#ff86b8;--c-fly:#ef5b5b;--c-robo:#57d0dc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.72 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,li,td{word-break:keep-all;overflow-wrap:break-word}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:.2em 0 .3em}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 .5em}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(19,20,31,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:16px;padding:0 16px;overflow-x:auto;white-space:nowrap}
+nav.top .logo{font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+nav.top .logo i{display:inline-block;width:18px;height:20px;background:var(--gfp);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav.top a.l{color:var(--muted);text-decoration:none;font-size:14px}
+.cover{position:relative;margin:0;width:100%;height:min(56.25vw,72vh);overflow:hidden;background:linear-gradient(160deg,#1b1533,#13141f)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cover-chip{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;background:rgba(19,20,31,.72);font-size:13px}
+@media (max-width:600px){.cover{height:56.25vw}}
+header.intro{padding:44px 0 28px;border-bottom:1px solid var(--rule)}
+.eyebrow{color:var(--gfp);font-weight:700;font-size:14px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+section{padding:48px 0;border-bottom:1px solid var(--rule)}
+.card{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:20px;background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s}
+.card:hover{border-color:var(--gfp)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.card .body{padding:18px 20px 18px 0}
+.card .no{display:inline-flex;width:44px;height:50px;align-items:center;justify-content:center;background:var(--gfp);color:#10241a;font-weight:700;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:6px}
+.card h3{font-size:22px;margin:0 0 4px}
+.card .cite{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font-size:13px;border:1px solid var(--rule);background:var(--panel2);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.tag.g{color:var(--gfp);border-color:rgba(94,227,156,.4)}
+.go{color:var(--gfp);font-weight:700}
+.card.soon{opacity:.55;pointer-events:none;grid-template-columns:1fr}
+.card.soon .body{padding:18px 20px}
+.list{display:grid;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.steps b{display:block;margin-bottom:4px}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cast div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;border-top:3px solid var(--c)}
+.cast b{color:var(--c)}
+.cast p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left}
+th{color:var(--muted);font-weight:500}
+code{background:var(--panel2);border-radius:5px;padding:1px 6px;font-size:13px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.cast{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.card{grid-template-columns:1fr}.card .body{padding:0 18px 18px}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi">
+<meta name="dc.title" content="Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<nav class="top" aria-label="Tezkor havola">
+  <a class="logo" href="#top"><i></i>Inference engineering · 3-hafta</a>
+  <a class="l" href="#papers">Maqolalar</a>
+  <a class="l" href="#how">Qanday oʻqish</a>
+  <a class="l" href="#cast">Qahramonlar</a>
+  <a class="l" href="#files">Materiallar</a>
+</nav>
+
+<!-- lab-cover -->
+<header class="cover" id="cover" data-img="cover_index" data-img-src="cover_03">
+  <picture>
+    <source type="image/webp" srcset="assets/img/cover_03_960.webp 960w, assets/img/cover_03.webp 1600w" sizes="100vw">
+    <img src="assets/img/cover_03.webp" width="1600" height="900" alt="Kechki laboratoriyada yordamchi omborning blok tovalarini tajriba stoliga olib oʻtmoqda, Meva pashshasi tadqiqotchisi va AbaBot stol plitkasiga qarab turishibdi, Doktor orqada kuzatmoqda — muqova" fetchpriority="high" decoding="async">
+  </picture>
+  <span class="cover-chip">Inference engineering oʻquv guruhi · 3-hafta</span>
+</header>
+<!-- /lab-cover -->
+
+<header class="intro" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Inference engineering oʻquv guruhi · 3-hafta · laboratoriya sharhi</div>
+    <h1>3-hafta — e'tiborni tezlashtirish yoʻllari</h1>
+    <p class="lead">Bu haftaning maqolasini Doktor, yordamchi, Meva pashshasi tadqiqotchisi va AbaBot olib boradigan interaktiv sharh sahifasida oʻqiymiz. Raqamlar asl maqoladagidek, sodda model raqamlari esa sariq muhr bilan belgilangan. Sahifa oʻrnatishsiz brauzerda ochiladi.</p>
+  </div>
+</header>
+
+<section id="papers">
+  <div class="wrap">
+    <h2>Maqolalar roʻyxati</h2>
+    <div class="list">
+      <a class="card" href="03_flash_attention.html">
+        <img src="assets/img/thumb_03.webp" width="600" height="400" alt="Tajriba stoli plitkalari atrofidagi toʻrt qahramon — Chaqmoq e'tibor muqovasi kichraytirilgan nusxasi" loading="lazy" decoding="async">
+        <div class="body">
+          <span class="no">1</span>
+          <h3>Chaqmoq e'tibor — omborga kamroq borsangiz tezroq ishlaydi</h3>
+          <p class="cite">Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré (2022). <i>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.</i> arXiv:2205.14135</p>
+          <p>Hisobni kamaytirmasdan e'tiborni tezlashtirish mumkinmi? GPU ning ombor xotirasi (HBM) qatnovini kamaytiradigan plitkalash, onlayn softmax va qayta hisoblashni oʻzingiz sinab koʻrib tushunasiz.</p>
+          <div class="tags"><span class="tag g">Sun'iy intellekt · maqola rejimi</span><span class="tag">4 ta simulyatsiya</span><span class="tag">Bellashuv: FLOP kam boʻlsa tezroqmi?</span><span class="tag">12 ta savol</span><span class="tag">Bilimlar indeksi · toʻplam</span></div>
+          <span class="go">Oʻqishga oʻtish →</span>
+        </div>
+      </a>
+      <div class="card soon" aria-disabled="true"><div class="body"><span class="no" style="background:var(--panel2);color:var(--muted)">2</span><h3>Keyingi maqola — tayyorlanmoqda</h3><p class="cite">Shu haftaning keyingi maqolasi qoʻshilganda shu yerga chiqadi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Qanday oʻqish kerak</h2>
+    <div class="steps">
+      <div><b>1. Savoldan boshlang</b>Har bir sahifa «Nega?» degan bitta savol bilan boshlanadi, soʻng usul → asosiy natija → model laboratoriyasi → bellashuv tartibida boradi.</div>
+      <div><b>2. Oʻzingiz tajriba qiling</b>Sürgich va tugmalar bilan tajribani ishga tushiring. Sariq nuqtali tagchiziqni bossangiz, atama izohi chiqadi.</div>
+      <div><b>3. Olib ketish</b>Pastda bilim grafi va adabiyotlar roʻyxatini ZIP (JSON-LD · Turtle · CSV · BibTeX · RIS) koʻrinishida yuklab olishingiz mumkin.</div>
+    </div>
+  </div>
+</section>
+
+<section id="cast">
+  <div class="wrap">
+    <h2>Qahramonlar</h2>
+    <div class="cast">
+      <div style="--c:var(--c-doc)"><b>Doktor</b><p>Izoh va hukm. Hukm raqamga koʻra.</p></div>
+      <div style="--c:var(--c-asst)"><b>Yordamchi (Haru)</b><p>Tajriba jarayoni va raqamlarni eʼlon qilish.</p></div>
+      <div style="--c:var(--c-fly)"><b>Meva pashshasi tadqiqotchisi</b><p>Shubhali tomoni. «Soat bilan oʻlchadingizmi?»</p></div>
+      <div style="--c:var(--c-robo)"><b>AbaBot</b><p>Ishonchli tomoni. Hisoblash hajmi daftariga ishonadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="wrap">
+    <h2>Manbalar</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Fayllar</th><th>Mazmun</th></tr></thead>
+      <tbody>
+        <tr><td><a href="03_flash_attention.html"><code>03_flash_attention.html</code></a></td><td>1-maqola izoh sahifasi (bitta HTML, tashqi kutubxonasiz)</td></tr>
+        <tr><td><a href="docs/kg_03.json"><code>docs/kg_03.json</code></a></td><td>1-maqola bilim grafi (61 tugun · 79 bogʻlanish)</td></tr>
+        <tr><td><a href="docs/KG_00_registry_add_03.json"><code>docs/KG_00_registry_add_03.json</code></a></td><td>Seriya roʻyxatiga qoʻshimcha (42 ta yangi ID)</td></tr>
+        <tr><td><a href="docs/IMG_03_flash_attention.md"><code>docs/IMG_03_flash_attention.md</code></a></td><td>Rasm ishlab chiqarish spetsifikatsiyasi va manifest</td></tr>
+        <tr><td><a href="docs/COVER_03_flash_attention.md"><code>docs/COVER_03_flash_attention.md</code></a></td><td>Maqola muqovasi yaratish koʻrsatmasi</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik moslamalar, daʼvolar va ochiq savollar bir joyga jamlangan. Qidiring, bandni bosib qoʻshnilarini koʻring va «Izohga qaytish» orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbasi bilan faylga yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention", "uz": "attention"}, "page": "index", "anchor": "#top", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "uz": "Soʻrov va kalitning mosligiga qarab vazn belgilab, qiymatlarning vaznli oʻrtachasini oladigan hisob."}}, {"id": "lab:method/flashattention", "type": "Method", "label": {"ko": "번개 어텐션 (FlashAttention)", "en": "FlashAttention", "uz": "Chaqmoq e'tibor (FlashAttention)"}, "page": "index", "anchor": "#papers", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "블록으로 쪼개기와 다시 계산하기로 창고 메모리(HBM) 왕복을 줄인, IO를 따지는 정확한 어텐션 알고리즘.", "uz": "Plitkalash va qayta hisoblash yordamida ombor xotirasi (HBM) qatnovini kamaytirgan, IO ni hisobga oladigan aniq e'tibor algoritmi."}}, {"id": "lab:concept/knowledge-graph", "type": "Concept", "label": {"ko": "지식 그래프", "en": "knowledge graph", "uz": "Bilim grafi"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "logic", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "대상과 관계를 뽑아 “누가 — 무슨 관계 — 무엇”으로 이어 둔 기록.", "uz": "Obyektlar va bogʻlanishlarni ajratib, «kim — qanday munosabat — nima» shaklida bogʻlangan yozuv."}}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism", "uz": "Attention mexanizmi"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/self-attention", "type": "Topic", "label": {"ko": "셀프 어텐션", "en": "Self-attention", "uz": "self-attention"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs", "uz": "Bilim grafi"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#top", "confidence": "medium"}, {"s": "lab:method/flashattention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#papers", "confidence": "medium"}, {"s": "lab:concept/knowledge-graph", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#how", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"추론 엔지니어링 스터디 3주차 — 연구실 해설","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"추론 엔지니어링 스터디 3주차 — 연구실 해설","schema:about":[{"@id":"lab:concept/attention"},{"@id":"lab:method/flashattention"},{"@id":"lab:concept/knowledge-graph"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#top","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:method/flashattention","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"번개 어텐션 (FlashAttention)","@language":"ko"},{"@value":"FlashAttention","@language":"en"}],"skos:definition":[{"@value":"블록으로 쪼개기와 다시 계산하기로 창고 메모리(HBM) 왕복을 줄인, IO를 따지는 정확한 어텐션 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#papers","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}]},{"@id":"lab:concept/knowledge-graph","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"knowledge graph","@language":"en"}],"skos:definition":[{"@value":"대상과 관계를 뽑아 “누가 — 무슨 관계 — 무엇”으로 이어 둔 기록.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/self-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi", "number": "01", "series": "Inference engineering oʻquv guruhi 3-hafta — laboratoriya sharhi", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/attention", "lab:method/flashattention", "lab:concept/knowledge-graph"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/inference_engineering_study_week_03_article_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Inference Engineering study 3-hafta — laboratoriya izohi. Inference Engineering study 3-hafta — laboratoriya izohi, v1.1.", "title_ko": "추론 엔지니어링 스터디 3주차 — 연구실 해설", "series_ko": "추론 엔지니어링 스터디 3주차 — 연구실 해설", "suggestedCitation_ko": "안상선 (2026). 추론 엔지니어링 스터디 3주차 — 연구실 해설. 추론 엔지니어링 스터디 3주차 — 연구실 해설, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Tanishtiruv</a></p>
+    <p>Qahramonlar Doktor, yordamchi, Meva pashshasi tadqiqotchisi, AbaBot © Ahn Sangsun. Maqola mazmuni va raqamlarining mualliflik huquqi asl mualliflarga tegishli. Asl matn: <a href="https://arxiv.org/abs/2205.14135">arXiv:2205.14135</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
